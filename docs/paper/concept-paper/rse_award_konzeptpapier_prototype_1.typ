@@ -1,0 +1,635 @@
+//  Template with Chicago Author-Date Style
+
+#set document(
+  title: [RSE Award Konzeptpapier Prototype 1],
+  author: "Fabian Lochner",
+  date: auto,
+)
+
+// Page setup - Word-like margins
+#set page(
+  paper: "a4",
+  margin: 2.5cm,  // all around
+  numbering: "1",
+  number-align: center,
+  footer: context {
+  grid(
+    columns: (1fr, auto, 1fr),
+    column-gutter: 1cm,
+    align: (right + horizon, center + horizon, left + horizon),
+    image("images/gi-logo.png", width: 3cm),
+    counter(page).display(),
+    grid(
+      columns: 2,
+      column-gutter: 0.4cm,
+      align: horizon,
+      image("images/de-rse-logo.png", width: 3.3cm),
+      image("images/kts-logo.png", width: 2.6cm),
+    ),
+  )
+  },
+  header: context {
+    if here().page() > 1 {
+      align(right, move(dx: 1cm, image("images/rse-award-logo.png", width: 3.3cm)))
+    }
+  },
+)
+
+// Text formatting
+#set text(
+  font: "New Computer Modern",
+  size: 12pt,
+  lang: "de",
+)
+
+// Paragraph formatting
+#set par(
+  justify: true,
+  leading: 0.65em,
+  spacing: 1.5em,  // 1.5 line spacing
+  first-line-indent: 0.2in,
+)
+
+// Heading styles
+// #set heading(numbering: (..nums) => {
+//   if nums.pos().len() == 1 {
+//     numbering("1.", ..nums)
+//   } else {
+//     numbering("1.1", ..nums)
+//   }
+// })
+
+
+
+#set heading(numbering: "1.")
+
+#show heading.where(level: 1): set block(above: 24pt, below: 14pt)
+#show heading.where(level: 2): set block(above: 18pt, below: 14pt)
+#show heading.where(level: 3): set block(above: 14pt, below: 14pt)
+#show heading.where(level: 4): it => block(
+  above: 14pt,
+  below:12pt,
+  inset: (left: 1em),
+  text(weight: "medium", emph(it.body))
+)
+
+
+
+#set table(
+  stroke: 0.7pt + black,
+  inset: (top: 4pt, bottom: 4pt, left: 6pt, right: 6pt),
+  align: left
+)
+#show table.cell.where(y: 0): strong
+
+#show link: it => text(fill: blue, it)
+
+#set figure(placement: none)
+
+#show figure.caption: set text(size: 10pt)
+
+#set math.equation(numbering: "(1)")
+
+// ============================================================
+// TITLE
+// ============================================================
+
+#align(center)[
+  #pad(top: -1.5cm, bottom: -1.5cm)[
+    #image("images/rse-award-logo.png", width: 40%)
+  ]
+  #text(size: 18pt, weight: "bold")[
+    Konzeptpapier für den 1. Prototypen des DACH-weiten Research Software Engineering Awards
+  ]
+  
+  // #text(size: 14pt)[
+  //   Categories, evaluation criteria and indicators
+  // ]
+
+  // #v(0.5cm)
+  // #text(size: 11pt)[Fabian Lochner]
+  // #v(0.01cm)
+  // #text(size: 11pt, style: "oblique")[fabian.lochner\@gi.de]
+  // #v(0.01cm)
+  // #text(size: 11pt, style: "italic")[Gesellschaft für Informatik e.V.]
+  // #v(0.01cm)
+  #text(size: 11pt)[#datetime.today().display()]
+]
+
+#v(1cm)
+
+// ============================================================
+// ABSTRACT
+// ============================================================
+
+#v(0.5cm)
+#block(
+  width: 100%,
+  above: 1em,
+  below: 1.5em,
+)[
+  #line(length: 100%, stroke: 0.5pt + black)
+  #v(6pt)
+  #text(size: 11pt, weight: "bold")[Abstract]
+  #v(4pt)
+  #par(first-line-indent: 0pt)[
+    #text(size: 10pt)[ test abstract
+    ]
+  ]
+  #v(6pt)
+#par(first-line-indent: 0pt)[
+  #text(size: 10pt)[#emph[Keywords:] RSE Award; Evaluation von Forschungssoftware]
+]
+  #line(length: 100%, stroke: 0.5pt + black)
+]
+
+// ============================================================
+// ABBREVIATIONS
+// ============================================================
+
+#v(15pt)
+#text(size: 11pt, weight: "bold")[Abkürzungen]
+#v(4pt)
+#text(size: 10pt)[
+  #grid(
+    columns: (auto, 1fr),
+    column-gutter: 4em,
+    row-gutter: 3pt,
+    [*DACH*], [Deutschland, Österreich, Schweiz],
+    [*GI*], [Gesellschaft für Informatik],
+    [*RSE*], [Research Software Engineering],
+    [*RSEs*], [Research Software Engineers]
+
+
+    // [*BTW*], [Datenbanksysteme für Business, Technologie und Web],
+    // [*deRSE*], [Annual German Conference for Research Software Engineering],
+  )
+]
+
+#v(0.5cm)
+
+#pagebreak()
+
+
+// ============================================================
+// TABLE OF CONTENTS
+// ============================================================
+
+#outline()
+
+#pagebreak()
+
+
+// ============================================================
+// CONTENT
+// ============================================================
+
+= Zielsetzung, RSE Award Kategorien und Preisgelder
+
+
+Moderne Forschung basiert zunehmend auf softwaregestützten Methoden, doch deren Reproduzierbarkeit und Nachhaltigkeit sind oft unzureichend. Um die Bedeutung qualitativ hochwertiger Forschungssoftware zu betonen, initiieren die Gesellschaft für Informatik e.V. (GI) und die de-RSE e.V. – Gesellschaft für Forschungssoftware, gefördert von der Klaus Tschira Stiftung, einen DACH-weiten #link("https://rse.gi.de/rse-award")[*Research Software Engineering Award*] in mehreren Kategorien.
+
+Mit dem RSE Award soll herausragende Forschungssoftware und die dahinterstehende Arbeit von Research Software Engineers (RSEs) gewürdigt werden. Ziel ist es, Best Practices sichtbar zu machen, Awareness zu schaffen und Anreize für exzellente Softwareentwicklung in der Wissenschaft zu bieten. Insbesondere junge Forschende sollen ermutigt werden, Softwarekompetenz als zentrale wissenschaftliche Fähigkeit zu begreifen. Der Award berücksichtigt sowohl die wissenschaftliche Bedeutung und Wirkung von Forschungssoftware als auch deren Software- und Engineering-Qualitäten. 
+
+Für die Eingrenzung von relevanten Forschungssoftware-Projekten orientiert sich der Award an der etablierten Definition von Forschungssoftware durch #cite(<gruenpeter2021defining>, form: "prose"):  
+
+#emph[Forschungssoftware umfasst Quellcode-Dateien, Algorithmen, Skripte, Rechenabläufe und ausführbare Dateien, die während des Forschungsprozesses oder zu Forschungszwecken entwickelt wurden. Softwarekomponenten (z.B. Betriebssysteme, Bibliotheken, Dependencies, Packages, Skripte etc.) werden als Software in der Forschung und nicht als Forschungssoftware betrachtet.]
+
+Das Auswahlverfahren soll unterschiedliche Formen exzellenter Forschungssoftware berücksichtigen: etablierte Forschungssoftware mit hoher wissenschaftlicher Wirkung sowie innovative Projekte von Nachwuchskräften mit begrenzten Ressourcen. Der Award wird demnach in zwei Kategorien vergeben: 
+
+1. *Scientific Excellence* in den Unterkategorien: 
+
+- Geites- und Sozialwissenschaften
+- Lebenswissenschaften
+- Natur- und Ingenieurwissenschaften
+- Informatik und Beiträge mit einem Software-Artefakte Badge einer wissenschaftlichen Konferenz
+- Interdisziplinäre Forschungssoftware
+
+2. *Newcomer*
+
+Damit werden insgesamt *sechs Auszeichnungen* vergeben: fünf Awards für Scientific Excellence und einen Award in der Kategorie Newcomer.
+
+
+
+
+
+#figure(
+    table(
+      columns: (1.5fr, 2fr, 0.9fr, 3.6fr),
+      align: (left + horizon, left + horizon, left + horizon, left + horizon),
+      inset: 7pt,
+      stroke: 0.8pt + black,
+
+      table.header[*Kategorie*][*Sub-Kategorie*][*Format*][*Teilnahmevoraussetzungen*],
+
+      [*Scientific Excellence*],
+      table.cell(inset: 0pt)[
+        #grid(
+          columns: 1fr,
+          inset: (x: 7pt, y: 6pt),
+          [1.1 Geistes- und Sozialwissenschaften],
+          grid.hline(stroke: 0.8pt),
+          [1.2 Lebenswissenschaften],
+          grid.hline(stroke: 0.8pt),
+          [1.3 Natur- und Ingenieurwissenschaften],
+          grid.hline(stroke: 0.8pt),
+          [1.4 Informatik und Beiträge mit Software-Artefakt Badge],
+          grid.hline(stroke: 0.8pt),
+          [1.5 Interdisziplinäre Forschungssoftware]
+        )
+      ],
+      [Open Call],
+      [
+        1. Wissenschaftliche Publiktion der Forschungssoftware (z.B. Konferenzpaper, Journal Artikel, ArXiv preprint)
+        #v(0.25em)
+        2. Mindestens ein*e Forscher*in/Entwickler*in des Teams muss an einer Universität oder Forschungsinstitution im DACH-Raum angestellt sein
+        #v(0.25em)
+        3.  Nur bei 1.4: Die Forschungssoftware muss einen Software-Artefakt Badge einer wissenschaftlichen Konferenz haben
+      ],
+
+      [*Newcomer*],
+      [],
+      [Open Call],
+      [
+        1. PhD- und Masterstudierende einer DACH-Universität/Forschungsinstitution
+        #v(0.25em)
+        2. Einreichung eines Motivationsschreibens
+      ],
+    ),
+    caption: [RSE Award Kategorien, Format und Teilnahmevoraussetzungen],
+  ) <rse-award-kategorien>
+
+
+@rse-award-kategorien fasst die zwei Kategorien, die Sub-Kategorien, das Format und die Teilnahmevoraussetzungen pro Kategorie zusammen. Die Preisgelder des RSE-Awards pro (Sub-)Kategorie sind in @rse-award-preisgelder aufgelistet.
+
+
+#figure(
+  table(
+    columns: (1.5fr, 3.6fr, 1.2fr),
+    align: left + horizon,
+    inset: 7pt,
+    stroke: 0.8pt + black,
+
+    table.header[*Kategorie*][*Sub-Kategorie*][*Preisgeld*],
+
+    table.cell(rowspan: 5)[*Scientific \ Excellence*],
+    [1.1 Geistes- und Sozialwissenschaften], [3.000 €],
+    [1.2 Lebenswissenschaften], [3.000 €],
+    [1.3 Natur- und Ingenieurwissenschaften], [3.000 €],
+    [1.4 Informatik und Beiträge mit Software-Artefakt Badges einer wissenschaftlichen Konferenz], [3.000 €],
+    [1.5 Interdisziplinäre Forschungssoftware/Software Paper], [3.000 €],
+
+    [*Newcomer*], [], [5.000 €],
+  ),
+  caption: [Preisgelder pro (Sub-)Kategorie im RSE Award (1. Prototyp)],
+) <rse-award-preisgelder>
+
+
+
+// #figure(
+//   table(
+//     columns: (auto, auto, auto, auto),
+//     rows: auto,
+//     align: horizon,
+//     fill: (x, y) => {
+//       if y == 0 { none }
+//       else if y == 1 { rgb("#90EE90") }
+//       else { rgb("#FFB5E5") }
+//     },
+//     table.header[Category][Sub-Category][Format][Eligibility],
+
+//     [(1) Scientific Excellence],
+//     grid(
+//       columns: 1,
+//       row-gutter: 0pt,
+//       inset: (x: 5pt, y: 8pt),
+//       [(1.1) Humanities and Social Sciences],
+//       grid.hline(),
+//       [(1.2) Life Sciences],
+//       grid.hline(),
+//       [(1.3) Natural Sciences and Engineering],
+//       grid.hline(),
+//       [(1.4) Computer Science and Contributions with Artefacts],
+//     ),
+//     [Open call],
+//     [
+//       + RS must be clearly associated with scientific peer-reviewed journal publications (substantial part of research)
+
+//       + Researchers must be affiliated with a German or DACH university/research institution
+
+//       + Only for (1.4) sub-category: RS must have an artefact badge from a German or DACH conference
+//     ],
+
+//     [(2) Newcomer],
+//     [-],
+//     [Open call],
+//     [+ PhD (and master) students from a German or DACH university/research institution
+
+//     + Submission of motivation letter],
+//   ),
+//   caption: [Award categories, format and eligibility criteria. RS = Research software],
+// )
+
+
+= Ablauf des Auswahlverfahrens
+
+== Timeline 
+== Ausschreibung und Bewerbung 
+== Prüfung der Mindestteilnahmebedingungen
+== Juryzusammensetzung und Awardvergabe
+
+// #let timeline-diagram(stages, fill-color: white) = {
+//   let n = stages.len()
+//   let circle-radius = 0.5cm
+//   let stack-gap = 0.15cm
+//   let axis-y = 3cm
+//   box(width: 100%, height: 6cm)[
+//     #place(top + left, dx: 0pt, dy: axis-y)[
+//       #line(length: 100%, stroke: 1pt + black)
+//     ]
+//     #for (i, s) in stages.enumerate() [
+//       #let x = 100% * i / (n - 1)
+//       #let dates = s.dates
+//       #if dates.len() == 1 [
+//         #place(top + left, dx: x - circle-radius, dy: axis-y - circle-radius)[
+//           #circle(radius: circle-radius, fill: fill-color, stroke: 1pt + black)
+//         ]
+//         #place(top + left, dx: x - 2cm, dy: axis-y - circle-radius - 1.4cm)[
+//           #box(width: 4cm)[#align(center)[#text(size: 9pt, weight: "bold")[#s.label]]]
+//         ]
+//         #place(top + left, dx: x - 2cm, dy: axis-y + circle-radius + 0.3cm)[
+//           #box(width: 4cm)[#align(center)[#text(size: 8pt, style: "italic")[#dates.at(0)]]]
+//         ]
+//       ] else [
+//         #let top-dy = axis-y - 2 * circle-radius - stack-gap / 2
+//         #let bottom-dy = axis-y + stack-gap / 2
+//         #place(top + left, dx: x - circle-radius, dy: top-dy)[
+//           #circle(radius: circle-radius, fill: fill-color, stroke: 1pt + black)
+//         ]
+//         #place(top + left, dx: x - circle-radius, dy: bottom-dy)[
+//           #circle(radius: circle-radius, fill: fill-color, stroke: 1pt + black)
+//         ]
+//         #place(top + left, dx: x - 2cm, dy: top-dy - 1.4cm)[
+//           #box(width: 4cm)[#align(center)[#text(size: 9pt, weight: "bold")[#s.label]]]
+//         ]
+//         #place(top + left, dx: x - 2cm, dy: bottom-dy + 2 * circle-radius + 0.4cm)[
+//           #box(width: 4cm)[#align(center)[
+//             #stack(dir: ttb, spacing: 0.3cm)[
+//               #text(size: 8pt, style: "italic")[#dates.at(0)]
+//             ][
+//               #text(size: 8pt, style: "italic")[#dates.at(1)]
+//             ]
+//           ]]
+//         ]
+//       ]
+//     ]
+//   ]
+// }
+
+= Kategorie "Scientific Excellence"
+== Bewertungskriterien und -indikatoren
+== Evaluation durch die Fachgesellschaften 
+== Evaluation durch die finale Jury(ies)
+
+
+// #let science-stages = (
+//   (label: "Conference/Public Call", dates: ([deRSE27 Poster\(2027-03)], [])),
+//   (label: "Filtering", dates: ([Scientific societies \ (Research impact)],)),
+//   (label: "Short-list", dates: ([],)),
+//   (label: "Jury", dates: ([],)),
+//   (label: "Award Event", dates: ([INFORMATIK 27 (2027-09)],)),
+// )
+
+// #figure(
+//   timeline-diagram(science-stages, fill-color: rgb("#90EE90")),
+//   caption: [Process timeline for the Scientific Excellence category],
+// )
+
+// #v(1cm)
+
+= Kategorie "Newcomer"
+== Bewertungskriterien und -indikatoren
+== Evaluation durch die finale Jury
+
+
+// #let newcomer-stages = (
+//   (label: "Conference/Public Call", dates: ([deRSE27 Poster\(2027-03)], [])),
+//   (label: "Filtering", dates: ([Motivation letter \ CV \ Repo statistics],)),
+//   (label: "Short-list", dates: ([],)),
+//   (label: "Jury", dates: ([],)),
+//   (label: "Award Event", dates: ([INFORMATIK 27 (2027-09)],)),
+// )
+
+// #figure(
+//   timeline-diagram(newcomer-stages, fill-color: rgb("#FFB5E5")),
+//   caption: [Process timeline for the Newcomer category],
+// )
+
+= Governance und Qualitätssicherung 
+
+// Bibliography with Chicago Author-Date style
+#bibliography("references.bib", title: "6. Literaturverzeichnis", style: "chicago-author-date")
+
+
+// #figure(
+//   table(
+//     columns: (auto, auto, auto),
+//     rows: auto,
+//     align: horizon,
+//     fill: (x, y) => {
+//       if y == 0 { none }
+//       else if y >= 1 and y <= 2 { rgb("#90EE90") }
+//       else { rgb("#FFB5E5") }
+//     },
+//     table.header[Category][Filter Criteria][Filter Indicators],
+
+//     table.cell(rowspan: 2)[Scientific Excellence],
+//     [Scientific societies assessment],
+//     [Score (1-5) for each of the 5 example questions (see 3.1) + free-text justification and overall assessment per RS],
+//     [Quantitative research impact indicators],
+//     [Number of citations, ranking of the journal, number of paper downloads],
+
+//     table.cell(rowspan: 5)[Newcomer],
+//     table.cell(rowspan: 2)[Motivation letter],
+//     [Relevance of RS for community],
+//     [CV],
+//     table.cell(rowspan: 3)[Community Engagement,\ Repo statistics],
+//     [Stars, Forks, Watch], [Contributor growth, Pull requests], [ Issues, Commit frequency],
+//     ),
+//   caption: [Filter system],
+// )
+
+// *Open question*: For the "Scientific Excellence" category, it is currently unclear whether the quantitative research impact indicators would be provided to the scientific societies upfront (alongside qualitative assessment), and how these indicators would be weighted against the scientific societies' assessment.
+
+// == Scientific societies 
+
+
+// The general idea for involving scientific societies is to get a high quality evaluation of the _research impact_ criterion by domain experts and to filter down the RS submissions. 
+
+// The #link("https://os.helmholtz.de/assets/open_science/user_upload/Software-Award-Criteria-2026.pdf")[Helmholtz Software Award (p. 2)] defines _scientific impact_ as: 
+
+// #quote[
+//   This criterion evaluates the scientific impact of the software. Research software is regarded
+// as high-impact if it demonstrably contributes substantial value to scientific research. A
+// software has scientific impact if it e. g. enhances the analytic capabilities of research, or
+// makes possible efficiency gains of research projects, or makes possible tackling new research
+// questions. This is demonstrated by citations in in high quality publications or awards.
+// ]
+
+// And it uses the following indicators: _Narratives explaining impact, quality and number of citations demonstrating impact, awards._
+
+// #pagebreak()
+
+// #underline[Example questions we could address to the scientific societies to measure the _research impact_ of a RS:]
+
+// - *Does the RS solve an important problem that has not been solved before or it solves the problem in a new, innovative way?* 
+
+// - *Does the RS increase the existing knowledge within the research field?*
+
+// - *Does the RS make it possible to tackle new research questions?*
+
+// - *How high is the re-use potential of the RS for other researchers to make valuable contributions to the research field in the future?*
+
+// - *Does the RS make efficiency gains of research projects possible?*
+
+// Each question would be answered on an ordinal scale, eg from 1 (minimum) to 5 (outstanding). 
+
+// The scientific society gives a brief justification for each questions' score and an overall assessment for each evaluated RS in the form of a free text.
+
+// On top, the following quantitative indicators are also collected to measure the _research impact_:
+
+// -  _number of citations_
+// - _ranking of the journal_ 
+// - _number of paper downloads_
+
+// For each submitted RS the date of the collected indicators must be the same, eg the start of the awards' application period. These indicators could be provided (or not) to the scientific societies for the evaluation. 
+
+
+// #pagebreak()
+
+// = Jury composition & award ceremony
+
+// == Jury composition
+
+// - "Scientific Excellence" category: Probably 1 jury for each sub-category (4 in total) -> domain knowledge important 
+
+// - "Newcomer" category: a sample of the jury people from "Scientific Excellence" category
+
+// - How many people? Decision rules?
+
+// - Using evaluation system provided by us (see below)
+
+// #v(1cm)
+
+// #underline[List of relevant people for jury:]
+// - #link("https://fg-rse.gi.de/fachgruppe/leitungsgremium")[GI RSE Fachgruppe Leitungsgremium]
+
+// - deRSE conference orga team; see #link("https://events.hifis.net/event/2945/page/854-organizers")[deRSE26]
+
+// - #link("https://www.sub.uni-goettingen.de/en/research/projects/project-details/corses")[CORSES — Collaborative RSE Services project]
+
+// - #link("https://find-software.org/#acknowledgements")[find.software project]
+
+// - #link("https://dl.acm.org/profile/81387591102")[Ben Hermann], mentioned in a previous AK meeting
+
+// #v(1cm)
+
+// == Award ceremony 
+
+// - idea: INFORMATIK 27 (2027-09)
+// - invite someone from DFG; see #link("https://www.dfg.de/de/foerderung/foerdermoeglichkeiten/programme/infrastruktur/lis/lis-foerderangebote/forschungssoftwareinfrastrukturen")[DFG Förderprogramm "Forschungssoftwareinfrastrukturen"]
+
+// #pagebreak()
+
+// = Evaluation criteria and indicators
+
+// == Scientific Excellence
+
+// #[
+// #show figure: set block(breakable: true)
+// #set text(size: 11pt)
+// #figure(
+//   table(
+//     columns: (auto, auto, auto, auto, auto, auto),
+//     rows: (auto, auto, auto),
+//     fill: (x, y) => if y == 0 { none } else { rgb("#90EE90") },
+//     table.header([], [Software\ Engineering Level], [Research\ Impact], [Community\ Engagement], [FAIRness\ &\ (Reproducability)], [Maintainability\ &\ Sustainability]),
+//     [Definition], [This criterion evaluates the adherence to best practices of coding and software engineering principles.], [This criterion evaluates the scientific impact of the research software.], [This criterion evaluates the degree of community engagement to the research software.], [This criterion evalues the adherence to the #link("https://www.nature.com/articles/s41597-022-01710-x")[FAIR4RS] principles, which are part of the Open Science concept.], [This criterion evaluates the long-term stability and maintainability of the research software.], 
+//     [Indicators],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       Best SE practices (e.g., modularity, readability, efficiency); Software has tests (unit, integration, system tests); Software test coverage (code, branch, threshold, completeness);\ Human code review\ requirement (pull requests)
+//     ]],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       Number of citations; Ranking of the journal;\ Number of paper downloads
+//     ]],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       Repo contribution stats (guidelines, contributors, pull requests, commit frequency, issues);\ Repo popularity stats (stars, watch, forks, downloads); \ Active communication channels and documentation pages
+//     ]],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       CodeMeta completeness; descriptive metadata; license; persistent identifier; archived in Software Heritage/scholarly repo; uses citation; versioning standards; containerized
+//     ]],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       Repo is active; has releases; up-to-date metadata; has dependency management solution; uses issue tracking system; current phase in the Software Development Life Cycle 
+//     ]],
+//     [Sources],
+//     table.cell(colspan: 5)[Projektantrag, #link("https://everse.software/indicators/website/indicators.html")[EVERSE indicators], #link("https://os.helmholtz.de/assets/open_science/user_upload/Software-Award-Criteria-2026.pdf")[Helmholtz Software Award]],
+//   ),
+//   caption: [Evaluation criteria and indicators for the Scientific Excellence category],
+// )
+// ]
+
+// Each criterion is rated on an ordinal scale, from 1 (minimum) to 5 (outstanding).
+
+// #v(1cm)
+
+// == Newcomer
+
+// #[
+// #show figure: set block(breakable: true)
+// #set text(size: 11pt)
+// #figure(
+//   table(
+//     columns: (auto, auto, auto, auto),
+//     rows: (auto, auto, auto),
+//     fill: (x, y) => if y == 0 { none } else { rgb("#FFB5E5") },
+//     table.header([], [Software\ Engineering Level], [Community\ Engagement], [FAIRness\ &\ (Reproducability)]),
+//     [Definition], [This criterion evaluates the adherence to best practices of coding and software engineering principles.], [This criterion evaluates the degree of community engagement to the research software.], [This criterion evalues the adherence to the #link("https://www.nature.com/articles/s41597-022-01710-x")[FAIR4RS] principles, which are part of the Open Science concept.],
+//     [Indicators],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       Best SE practices (e.g., modularity, readability, efficiency); Software has tests (unit, integration, system tests); Software test coverage (code, branch, threshold, completeness);\ Human code review\ requirement (pull requests)
+//     ]],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       Repo contribution stats (guidelines, contributors, pull requests, commit frequency, issues);\ Repo popularity stats (stars, watch, forks, downloads); \ Active communication channels and documentation pages
+//     ]],
+//     [#text(font: "New Computer Modern", style: "italic")[
+//       CodeMeta completeness; descriptive metadata; license; persistent identifier; archived in Software Heritage/scholarly repo; uses citation; versioning standards; containerized
+//     ]],
+//     [Sources],
+//     table.cell(colspan: 3)[Projektantrag, #link("https://everse.software/indicators/website/indicators.html")[EVERSE indicators], #link("https://os.helmholtz.de/assets/open_science/user_upload/Software-Award-Criteria-2026.pdf")[Helmholtz Software Award]],
+//   ),
+//   caption: [Evaluation criteria and indicators for the Newcomer category],
+// )
+// ]
+
+// Each criterion is rated on an ordinal scale, from 1 (minimum) to 5 (outstanding). 
+
+
+
+
+
+
+
+
+
+
+// Bibliography with Chicago Author-Date style
+// #bibliography("references_adsl_v2.bib", title: "References", style: "chicago-author-date")
+
+
+
+//Appendix
+
+// #heading(numbering: none)[Appendix]
+// #set heading(numbering: "A.1.")
+// #counter(heading).update(0)
+
