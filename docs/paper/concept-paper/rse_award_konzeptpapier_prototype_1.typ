@@ -159,7 +159,9 @@
     column-gutter: 4em,
     row-gutter: 3pt,
     [*DACH*], [Deutschland, Österreich, Schweiz],
+    [*FAIR*], [Findable, Accessible, Interoperable, Reusable],
     [*GI*], [Gesellschaft für Informatik],
+    [*RSD*], [Research Software Directory],
     [*RSE*], [Research Software Engineering],
     [*RSEs*], [Research Software Engineers]
 
@@ -582,8 +584,400 @@ Der Zeitplan des 1. Prototypen des RSE Awards mit den konkreten Phasen und Daten
   caption: [Start- und Enddatum sowie Dauer der Phasen pro Award-(Sub-)Kategorie],
   gap: 2em,
 ) <zeitplan-tabelle>
-== Ausschreibung und Bewerbung <kap-ausschreibung>
-== Prüfung der Mindestteilnahmebedingungen <kap-teilnahmebedingungen>
+
+== Bewerbungsprozess <kap-bewerbungsprozess>
+
+Nach Veröffentlichung des Open Calls können sich Einzelpersonen und Teams mit einem Forschungssoftware-Projekt bewerben. @bewerbungsprozess-1 und @bewerbungsprozess-2 illustrieren den Bewerbungsprozess für die beiden Award-Kategorien.
+
+
+
+// ============================================================
+// AUSSCHREIBUNG UND BEWERBUNG
+// Zwei separate Abbildungen mit funktionierenden Links
+// ============================================================
+
+
+// ---------- FARBEN ----------
+
+#let award-purple = rgb("#B64B88")
+#let award-purple-light = rgb("#F5EAF1")
+
+#let award-blue = rgb("#4D83BD")
+#let award-blue-light = rgb("#EAF1F8")
+
+#let award-green = rgb("#27866F")
+#let award-green-light = rgb("#E9F3EF")
+
+#let award-yellow = rgb("#D99B16")
+#let award-yellow-light = rgb("#FBF3DE")
+
+#let neutral-dark = rgb("#46515A")
+#let neutral-light = rgb("#F1F3F5")
+
+#let arrow-color = rgb("#929DA8")
+
+
+// ---------- HILFSFUNKTIONEN ----------
+
+// Prozessbox
+
+#let process-box(
+  title,
+  body,
+  color: neutral-dark,
+  background: neutral-light,
+  width: 100%,
+) = block(
+  width: width,
+  fill: background,
+  stroke: 1pt + color.lighten(45%),
+  radius: 7pt,
+  inset: 7pt,
+  above: 6pt, 
+  below: 6pt,
+)[
+  #align(center)[
+    #text(size: 10.5pt, weight: "bold", fill: color)[#title]
+    #v(3pt)
+    #set text(size: 9pt, fill: neutral-dark)
+    #set par(
+      justify: false,
+      leading: 0.5em,
+      spacing: 3pt,
+      first-line-indent: 0pt,
+    )
+    #body
+  ]
+]
+
+// Funktionierende Hyperlinks
+
+#let process-link(url, label) = link(url)[
+  #text(fill: blue, weight: "medium")[#label]
+]
+
+// Sichtbare Prozesspfeile
+
+#let process-arrow() = align(center)[
+  #text(
+    size: 22pt,
+    weight: "bold",
+    fill: arrow-color,
+  )[↓]
+]
+
+
+
+// ============================================================
+// ABBILDUNG 1
+// AUSSCHREIBUNG UND EINREICHUNG
+// ============================================================
+
+#figure(
+  {
+    set text(size: 9pt)
+    set par(
+      justify: false,
+      first-line-indent: 0pt,
+      leading: 0.5em,
+    )
+
+    // 1. OPEN CALL
+
+    process-box(
+      [1) Veröffentlichung des Open Calls],
+      [
+        Veröffentlichung der Ausschreibung auf der deutsch- und englischsprachigen RSE-Award-Website.
+
+        Informationen zu Kategorien, Teilnahmebedingungen, Bewertungskriterien und Bewerbungsfristen.
+
+        #process-link("https://rse.gi.de/rse-award", [RSE Award – Deutsch]) \
+        #process-link("https://rse.gi.de/en/rse-award", [RSE Award – English])
+
+        Bewerbung über den dort verlinkten Einreichungsdienst.
+      ],
+      color: award-purple,
+      background: award-purple-light,
+    )
+
+    process-arrow()
+
+    // 2. FORSCHUNGSSOFTWARE BEREITSTELLEN
+
+    process-box(
+      [2) Forschungssoftware bereitstellen und referenzieren],
+      [
+        Die Bewerber*innen stellen sicher, dass ihre Forschungssoftware dauerhaft referenzierbar und der Quellcode zugänglich gemacht wird.
+
+        #v(1em)
+
+        *Beispielhafte Angaben:* Software-DOI, URL zum Quellcode-Repository (z. B. GitHub, GitLab), Softwareversion (nach Möglichkeit)
+      ],
+      color: neutral-dark,
+      background: neutral-light,
+    )
+
+    v(5pt)
+
+    // DREI MÖGLICHKEITEN ZUR BEREITSTELLUNG
+
+    grid(
+      columns: (1fr, 1fr, 1fr),
+      column-gutter: 7pt,
+      align: top,
+
+      process-box(
+        [Option A: eScience #process-link("https://research-software-directory.org", [RSD])],
+        [
+          Eintrag im Research Software Directory mit Softwarebeschreibung, DOI und Repository-Link.
+        ],
+        color: award-green,
+        background: award-green-light,
+      ),
+
+      process-box(
+        [Option B: #process-link("https://zenodo.org", [Zenodo])],
+        [
+          Archivierung einer Softwareversion mit DOI und Verknüpfung zum Quellcode-Repository.
+
+          
+        ],
+        color: award-blue,
+        background: award-blue-light,
+      ),
+
+      process-box(
+        [Option C: #process-link("https://www.softwareheritage.org", [Software Heritage])],
+        [
+          Archivierung des Quellcodes mit persistentem SWHID.
+
+          Zusätzlich ist ein DOI erforderlich, beispielsweise über Zenodo.
+
+          
+        ],
+        color: award-yellow,
+        background: award-yellow-light,
+      ),
+    )
+
+    v(7pt)
+
+    // RSD ZUGANG
+
+    process-box(
+      [Hinweis zum Zugang zum eScience RSD (Option A)],
+      [
+        Für die Nutzung des RSD ist eine vorherige Freischaltung des persönlichen Zugangs erforderlich. Dies kann z.B. über #process-link("https://orcid.org/", [ORCID]) erfolgen. Weitere Informationen sind hierzu verfügbar auf der Dokumentationsseite des eScience RSDs:
+
+        #process-link("https://research-software-directory.org/documentation/users/getting-access/", [Zugang beantragen]) \
+        #process-link("https://research-software-directory.org/documentation/users/adding-software/", [Softwareeintrag anlegen])
+      ],
+      color: award-green,
+      background: award-green-light,
+    )
+
+    process-arrow()
+
+    // 3. EINREICHUNGSTOOL
+
+    process-box(
+      [3) Bewerbung über das digitale Einreichungstool],
+      [
+        Die Bewerber*innen wählen die entsprechende Award-Kategorie und übermitteln ihre Angaben über ein Online-Formular.
+
+        *Technische Umsetzung noch offen:*
+      ],
+      color: award-purple,
+      background: award-purple-light,
+    )
+
+    v(5pt)
+
+    // CONDTOOL ODER LIMESURVEY
+
+    grid(
+      columns: (1fr, 1fr),
+      column-gutter: 9pt,
+
+      process-box(
+        [Option A: ConfTool],
+        [
+        ],
+        color: award-blue,
+        background: award-blue-light,
+      ),
+
+      process-box(
+        [Option B: LimeSurvey],
+        [
+        ],
+        color: award-blue,
+        background: award-blue-light,
+      ),
+    )
+
+    v(7pt)
+
+    // GEMEINSAME PFLICHTANGABEN
+
+    process-box(
+      [Verpflichtende Projektangaben für beide Kategorien],
+      [
+        Soweit Informationen nicht bereits über einen RSD-Eintrag oder die Metadaten des Software-DOIs verfügbar sind, werden folgende Angaben erhoben:
+
+        #v(1em)
+
+        - Name der Forschungssoftware und Kontaktdaten der Hauptkontaktperson
+        - Nennung aller Autor*innen und beteiligten Forschungsinstitutionen
+        - Bestätigung der DACH-Affiliation mindestens eines Entwicklers
+        - Registrierung in einem RSD, Zenodo oder Software Heritage
+        - Beschreibung der Forschungssoftware
+        - Software-DOI und URL zum Quellcode-Repository
+        - Erklärung zum Forschungsbezug der Software und Erfüllung der FAIR-Kriterien
+             ],
+      color: neutral-dark,
+      background: neutral-light,
+    )
+
+    //process-arrow()
+
+
+  },
+  kind: image,
+  gap: 1em,
+  caption: [
+    Bewerbungsprozess Teil 1: Ausschreibung, Bereitstellung und Einreichung der Forschungssoftware
+  ],
+) <bewerbungsprozess-1>
+
+
+// ============================================================
+// SEITENUMBRUCH
+// ============================================================
+
+#pagebreak()
+
+
+// ============================================================
+// ABBILDUNG 2
+// FORMALE PRÜFUNG, EVALUATION UND AWARDVERGABE
+// ============================================================
+
+#figure({
+
+    //process-arrow()
+
+    // 4A UND 4B: KATEGORIEN
+
+    grid(
+      columns: (1fr, 1fr),
+      column-gutter: 9pt,
+      align: top,
+
+      process-box(
+        [3a) Scientific Excellence],
+        [
+          *Zusätzliche Projektangaben:*
+          #v(1em)
+          - Nachweis einer wissenschaftlichen Publikation zur Forschungssoftware (z. B. Journal- oder Konferenzbeitrag bzw. Preprint).
+          #v(1em)
+          - Auswahl der passenden wissenschaftlichen Subkategorie.
+          #v(1em)
+          - Nachweis eines Software-Artefakt Badges einer wissenschaftlichen Konferenz (Kategorie 1.4)
+        ],
+        color: award-purple,
+        background: award-purple-light,
+      ),
+
+      process-box(
+        [3b) Newcomer],
+        [
+          *Zusätzliche Projektangaben:*
+          #v(1em)
+          - Upload eines Motivationsschreibens.
+          #v(1em)
+          - Upload eines aktuellen Lebenslaufs.
+          #v(1em)
+          Die Dokumente werden vertraulich über das zugangsbeschränkte Einreichungstool übermittelt und nicht im öffentlichen Forschungssoftware-Verzeichnis hinterlegt.
+        ],
+        color: award-blue,
+        background: award-blue-light,
+      ),  
+    )
+
+    
+   process-arrow()
+
+
+  {
+    set text(size: 9pt)
+    set par(
+      justify: false,
+      first-line-indent: 0pt,
+      leading: 0.5em,
+    )
+
+
+    // 5. FORMALE PRÜFUNG
+
+    process-box(
+      [4) Formale Prüfung der Bewerbungen],
+      [
+        Prüfung durch das Award-Organisationsteam nach Ablauf der Bewerbungsfrist.
+        #v(1em)
+        *Beispielhafte Prüfungspunkte:*
+
+        - Vollständigkeit der Bewerbungsunterlagen
+        - Einhaltung der Teilnahmebedingungen
+        - Forschugnsbezug der Software
+        - Nachweis der DACH-Affiliation
+        - Vorhandensein eines Software-DOIs und eines zugänglichen Quellcode-Repositories
+        - Erfüllung der kategoriespezifischen Voraussetzungen
+        #v(1em)
+        Bei fehlenden oder unklaren Angaben kann gegebenenfalls eine Rückfrage an die Bewerber*innen erfolgen.
+      ],
+      color: neutral-dark,
+      background: neutral-light,
+    )
+
+    // ABSCHLIESSENDER HINWEIS
+
+    // block(
+    //   width: 100%,
+    //   fill: neutral-light,
+    //   radius: 5pt,
+    //   inset: 8pt,
+    // )[
+    //   #align(center)[
+    //     #text(size: 8.5pt, fill: neutral-dark)[
+    //       *Hinweis:* Die konkrete technische Ausgestaltung des Einreichungsprozesses (ConfTool oder LimeSurvey) muss noch abschließend festgelegt werden.
+    //     ]
+    //   ]
+    // ]
+  }},
+  kind: image,
+  gap: 1em,
+  caption: [
+    Bewerbungsprozess Teil 2: Kategoriespezifische Projektangaben und Formale Prüfung der Bewerbungen
+  ],
+) <bewerbungsprozess-2>
+
+
+// ============================================================
+// ERLÄUTERNDER TEXT
+// ============================================================
+
+Die Ausschreibung wird über die #link("https://rse.gi.de/rse-award")[deutsch]- und #link("https://rse.gi.de/en/rse-award")[englischsprachige] RSE-Award-Website veröffentlicht. Von dort gelangen Interessierte zum digitalen Einreichungstool. 
+Voraussetzung für eine Bewerbung ist, dass die Teilnahmevoraussetzungen der jeweiligen Award-Kategorien aus @rse-award-kategorien erfüllt werden. Zudem müssen die Bewerber*innen sicherstellen, dass ihre Forschungssoftware dauerhaft referenzierbar gemacht und der Quellcode zugänglich gemacht wird. Hierfür können die Bewerber*innen entweder einen Eintrag im #link("https://research-software-directory.org/")[Research Software Directory] (RSD) des Netherlands eScience Center anlegen oder ihre Software über #link("https://zenodo.org/")[Zenodo] bzw. #link("https://www.softwareheritage.org/")[Software Heritage] archivieren. Für die Nutzung des eScience RSD ist eine vorherige Freischaltung des Zugangs erforderlich. Forschende können hierfür einen Zugang über ihre #link("https://orcid.org/")[ORCID] beantragen. Weitere Informationen dazu finden sich auf der #link("https://research-software-directory.org/documentation/users/getting-access/")[Dokumentationsseite] des RSD.
+
+Im Einreichungstool werden die für die Teilnahme und spätere Evaluation erforderlichen Informationen erhoben. Bereits im RSD oder in den Software-Metadaten vorhandene Angaben sollen vom Einreichungstool automatisch übernommen werden. Die Bewerber*innen bestätigen insbesondere die Erfüllung der Mindestteilnahmebedingungen und machen Angaben zur institutionellen Affiliationen, zur Forschungssoftware und zum wissenschaftlichen Anwendungsbereich.
+
+Für die Kategorie *Scientific Excellence* sind zusätzlich der Nachweis einer wissenschaftlichen Publikation der Forschungssoftware einzureichen und die passende wissenschaftliche Subkategorie auszuwählen. Für die Kategorie 1.4 ist zudem ein Nachweis für ein Software-Artefakte Badge einer wissenschaftlichen Konferenz hochzuladen.
+
+Für die Kategorie *Newcomer* sind zusätzlich ein Motivationsschreiben und ein Lebenslauf einzureichen. Diese personenbezogenen Unterlagen werden ausschließlich über das zugangsbeschränkte Einreichungstool übermittelt und sollen nicht im einem öffentlichen RSD hinterlegt sein.
+
+Nach Ablauf der Bewerbungsfrist erfolgt zunächst eine formale Prüfung der Teilnahmebedingungen und der Vollständigkeit der Einreichungen. Anschließend werden die Bewerbungen entsprechend der jeweiligen Kategorie durch die Fachgesellschaften und/oder die zuständige Jury evaluiert.
+
 == Juryzusammensetzung und Awardvergabe <kap-jury>
 
 // #let timeline-diagram(stages, fill-color: white) = {
