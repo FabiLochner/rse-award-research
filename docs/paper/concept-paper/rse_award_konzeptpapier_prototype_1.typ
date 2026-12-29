@@ -978,7 +978,11 @@ Für die Kategorie *Newcomer* sind zusätzlich ein Motivationsschreiben und ein 
 
 Nach Ablauf der Bewerbungsfrist erfolgt zunächst eine formale Prüfung der Teilnahmebedingungen und der Vollständigkeit der Einreichungen. Anschließend werden die Bewerbungen entsprechend der jeweiligen Kategorie durch die Fachgesellschaften und/oder die zuständige Jury evaluiert.
 
-== Juryzusammensetzung und Awardvergabe <kap-jury>
+== Juryzusammensetzung <kap-jury>
+
+Die Juryzusammensetzung steht zum jetzigen Zeitpunkt noch nicht fest. Für die Kategorie *Scientific Excellence* ist es sowohl möglich jeweils eine Jury pro Sub-Kategorie als auch eine Jury für alle Sub-Kategorien zu besetzen. Für die Kategorie *Newcomer* kann die Jury sich entweder aus bereits bestehenden Jurymitgliedern der *Scientific Excellence* Jury(ies) zusammensetzen, oder auch eine separate Jury genutzt werden. In jeden Fall müssen die Jurymitglieder unabhängig sein und in keinem Conflict of Interest mit den eingereichten Forschungssoftwareprojekten und Bewerber*Innen stehen (siehe hierzu @kap-governance).
+
+Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledge für die jeweiligen Wissenschaftsbereiche als auch technische Expertise und Erfahrung in der Entwicklung von Forschungssoftware. Hierzu werden sowohl die teilnehmenden Fachgesellschaften nach interessierten Mitgliedern befragt, als auch in der deutschsprachigen RSE-Community nach Interessierten gesucht, wie zum Beispiel in den Matrix-Gruppen, den Organisationsteams vergangener und zukünftiger deRSE Konferenzen oder der GI RSE-Fachgruppe. Wie in @zeitplan-gantt dargestellt, erstreckt sich diese Phase auf die Quartale 1 und 2 im Jahr 2027.
 
 // #let timeline-diagram(stages, fill-color: white) = {
 //   let n = stages.len()
@@ -1067,7 +1071,7 @@ Nach Ablauf der Bewerbungsfrist erfolgt zunächst eine formale Prüfung der Teil
 //   caption: [Process timeline for the Newcomer category],
 // )
 
-= Governance und Qualitätssicherung 
+= Governance und Qualitätssicherung <kap-governance>
 
 // Bibliography with Chicago Author-Date style
 #bibliography("references.bib", title: "6. Literaturverzeichnis", style: "chicago-author-date")
