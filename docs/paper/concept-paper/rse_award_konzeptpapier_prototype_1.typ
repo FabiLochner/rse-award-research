@@ -1,5 +1,8 @@
 //  Template with Chicago Author-Date Style
 
+#import "@preview/fletcher:0.5.8": diagram, node, edge
+#import "@preview/timeliney:0.4.0"
+
 #set document(
   title: [RSE Award Konzeptpapier Prototype 1],
   author: "Fabian Lochner",
@@ -184,7 +187,7 @@
 // CONTENT
 // ============================================================
 
-= Zielsetzung, RSE Award Kategorien und Preisgelder
+= Zielsetzung, RSE Award Kategorien und Preisgelder <kap-einleitung>
 
 
 Moderne Forschung basiert zunehmend auf softwaregestützten Methoden, doch deren Reproduzierbarkeit und Nachhaltigkeit sind oft unzureichend. Um die Bedeutung qualitativ hochwertiger Forschungssoftware zu betonen, initiieren die Gesellschaft für Informatik e.V. (GI) und die de-RSE e.V. – Gesellschaft für Forschungssoftware, gefördert von der Klaus Tschira Stiftung, einen DACH-weiten #link("https://rse.gi.de/rse-award")[*Research Software Engineering Award*] in mehreren Kategorien.
@@ -331,12 +334,257 @@ Damit werden insgesamt *sechs Auszeichnungen* vergeben: fünf Awards für Scient
 // )
 
 
-= Ablauf des Auswahlverfahrens
+= Ablauf des Auswahlverfahrens <kap-ablauf>
 
-== Timeline 
-== Ausschreibung und Bewerbung 
-== Prüfung der Mindestteilnahmebedingungen
-== Juryzusammensetzung und Awardvergabe
+== Timeline <kap-timeline>
+
+#v(2em)
+
+#let accent = rgb("#862A70")                // same purple as the purply theme
+#let text-color = rgb("#2b1a27")            // dark text with a slight purple tint
+
+// Steps je Kategorie: (number, heading above, detail below)
+#let steps-excellence = (
+  ("1", "Open Call", ""),
+  ("2", "Fachgesellschaften", "Evaluation: \n Wissenschaftliche Relevanz"),
+  ("3", "Jury", "Finale Evaluation"),
+  ("4", "Award Event", ""),
+)
+
+// Newcomer: ohne den Filtering-Schritt
+#let steps-newcomer = (
+  ("1", "Open Call", ""),
+  ("2", "Jury", "Finale Evaluation"),
+  ("3", "Award Event", ""),
+)
+
+// Zeichnet eine Timeline für eine beliebige Liste von Steps
+#let process-timeline(
+  steps,
+  light: accent.lighten(88%),             // pale fill for all bubbles except the last
+) = {
+  let n = steps.len()
+  diagram(
+    spacing: (0.7em, 2.5em),              // narrower columns so 4 steps fit on A4
+    node-inset: 0pt,
+    // connecting line (drawn first, so bubbles sit on top)
+    ..range(n - 1).map(i => edge((i, 0), (i + 1, 0), "-|>", stroke: 2pt + accent.lighten(35%), mark-scale: 80%)),
+    // bubbles with step number
+    ..steps.enumerate().map(((i, s)) => node(
+      (i, 0), shape: circle, inset: 0pt, width: 3.2em, height: 3.2em,
+      fill: if i == n - 1 { accent } else { light },
+      stroke: 2pt + accent,
+      text(fill: if i == n - 1 { white } else { accent }, weight: "bold", size: 1.3em, s.at(0)),
+    )),
+    // headings above
+    ..steps.enumerate().map(((i, s)) => node(
+      (i, -1), stroke: none,
+      align(center, box(width: 9em, text(weight: "bold", fill: text-color, size: 0.95em, s.at(1)))),
+    )),
+    // details below
+    ..steps.enumerate().filter(((i, s)) => s.at(2) != "").map(((i, s)) => node(
+      (i, 1), stroke: none,
+      align(center, box(width: 9em, text(style: "italic", fill: text-color.lighten(25%), size: 0.85em, s.at(2)))),
+    )),
+  )
+}
+
+// Kategoriename links, Timeline rechts, als referenzierbare Abbildung
+#figure(
+  {
+    set text(size: 10pt)                  // scales all em-based sizes above
+    set par(justify: false)
+
+    grid(
+      columns: (auto, auto),
+      column-gutter: 1em,
+      row-gutter: 1em,
+      align: (left + horizon, left + horizon),
+
+      text(weight: "bold", fill: accent, size: 1.1em)[Scientific \ Excellence],
+      process-timeline(steps-excellence),
+
+      grid.cell(colspan: 2, inset: (y: 0.8em), line(length: 100%, stroke: 1pt + accent.lighten(60%))),
+
+      text(weight: "bold", fill: accent, size: 1.1em)[Newcomer],
+      process-timeline(steps-newcomer),
+    )
+  },
+  kind: image,                            // numbered as "Abbildung"
+  gap: 2em,
+  caption: [Ablauf des Auswahlverfahrens pro Kategorie],
+) <auswahlverfahren-timeline>
+
+#v(1em)
+
+@auswahlverfahren-timeline zeigt den generellen Ablauf des Auswahlverfahrens für beide Kategorien. Sie starten jeweils mit einem Open Call. In der Kategorie *Scientific Excellence* bewerten die teilnehmenden wissenschaftlichen Fachgesellschaften die #emph[wissenschaftliche Relevanz (Scientific Impact)] der Einreichungen ihres jeweiligen Fachbereiches. #emph[Scientific Impact] ist eines unter mehreren Bewertungskriterien (siehe @kap-bewertungskriterien-scientific-excellence) und wird in @kap-evaluation-fg-scientific-excellence definiert und genauer ausgeführt. Für beide Award-Kategorien wird die finale Evaluation der Einreichungen durch eine Jury vorgenommen. Für die Kategorie *Scientific Excellence* werden dabei die Evaluationsergebnisse der Fachgesellschaften berücksichtigt und die Bewertungskriterien und -indikatoren aus @kap-bewertungskriterien-scientific-excellence zugrunde gelegt, während für die Kategorie *Newcomer* die Bewertungskriterien und -indikatoren aus @kap-bewertungskriterien-newcomer benutzt werden. 
+
+Der Zeitplan des 1. Prototypen des RSE Awards mit den konkreten Phasen und Daten ist in @zeitplan-gantt und @zeitplan-tabelle abgebildet.
+
+
+
+// Zeitplan Prototype 1: Gantt-Abbildung und Terminübersicht
+// Einbinden im Hauptdokument mit:  #include "zeitplan.typ"
+// Abbildung und Tabelle werden beide aus der Liste `phases` erzeugt.
+
+#import "@preview/timeliney:0.4.0"
+
+// ---------- Farben ----------
+#let logo-yellow = rgb("#FAB902")   // Gelb aus dem RSE-Award-Logo
+#let logo-purple = rgb("#993270")   // Violett aus dem RSE-Award-Logo
+#let milestone-color = rgb("#B23A48")
+
+// (Schlüssel, Beschriftung, Farbe)
+#let lanes = (
+  ("proto",  [Award Prototype 1], logo-yellow),
+  ("se14",   [Scientific Excellence \ (Kat. 1.4, Informatik)], rgb("#7a00ff")),
+  ("serest", [Scientific Excellence \ (restliche Kategorien)], logo-purple),
+  ("new",    [Newcomer Kategorie], rgb("#3A6DC0")),
+)
+
+// ---------- Daten (Enddaten inklusive) ----------
+#let phases = (
+  (lane: "proto", title: "Award Prototype 1", tab: "Alle Phasen", start: "2027-02-23", end: "2028-02-23", dauer: "12 Monate"),
+  (lane: "proto", title: "Bewerbungsphase (6 Wochen)", tab: "Bewerbungsphase", start: "2027-02-23", end: "2027-04-04"),
+  (lane: "se14", title: "Evaluation Fachgesellschaften", start: "2027-04-05", end: "2027-06-13"),
+  (lane: "se14", title: "Konzept & Outreach Jury", start: "2027-02-23", end: "2027-06-13"),
+  (lane: "se14", title: "Evaluation Jury", start: "2027-06-14", end: "2027-09-08"),
+  (lane: "se14", title: "Feedback einholen", start: "2027-10-01", end: "2028-01-31"),
+  (lane: "serest", title: "Evaluation Fachgesellschaften", start: "2027-04-05", end: "2027-09-19"),
+  (lane: "serest", title: "Outreach Jury", start: "2027-04-05", end: "2027-09-19"),
+  (lane: "serest", title: "Evaluation Jury", start: "2027-09-27", end: "2027-12-31"),
+  (lane: "new", title: "Outreach Jury", start: "2027-04-05", end: "2027-09-19"),
+  (lane: "new", title: "Evaluation Jury", start: "2027-09-27", end: "2027-12-31"),
+)
+
+#let events = (
+  (date: "2027-02-23", title: "deRSE27", sub: [Start \ Bewerbung]),
+  (date: "2027-09-21", title: "INFORMATIK 27", sub: [Vergabe \ Kat. 1.4]),
+  (date: "2028-02-23", title: "deRSE28", sub: [Vergabe \ restl. Kat.], dx: -0.6cm),
+)
+
+// ---------- Zeitachse: Feb 2027 bis Feb 2028 ----------
+#let axis-start = (year: 2027, month: 2)
+#let n-months = 13
+#let months = ("Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez")
+
+#let to-date(s) = {
+  let (y, m, d) = s.split("-").map(int)
+  datetime(year: y, month: m, day: d)
+}
+
+// Datum -> Position in Monaten ab axis-start (Tage anteilig)
+#let pos(s, end: false) = {
+  let date = to-date(s)
+  let y = date.year()
+  let m = date.month()
+  let first = datetime(year: y, month: m, day: 1)
+  let next = if m == 12 { datetime(year: y + 1, month: 1, day: 1) } else { datetime(year: y, month: m + 1, day: 1) }
+  let day = if end { date.day() } else { date.day() - 1 }
+  (y - axis-start.year) * 12 + (m - axis-start.month) + day / (next - first).days()
+}
+
+#let fmt(s) = to-date(s).display("[day].[month].[year]")
+
+#let weeks(p) = {
+  let days = (to-date(p.end) - to-date(p.start)).days() + 1
+  str(int(calc.round(days / 7))) + " Wochen"
+}
+
+// ---------- Abbildung: Gantt-Diagramm ----------
+#figure(
+  {
+    set text(size: 8pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 0.5em, spacing: 0.5em)
+    set table(stroke: none)
+
+    timeliney.timeline(
+      show-grid: true,
+      spacing: 3pt,
+      grid-style: (stroke: (dash: "dotted", thickness: .4pt, paint: rgb("#c4c9d0"))),
+      cell-line-style: (stroke: .6pt + rgb("#9aa3ad")),
+      milestone-line-style: (stroke: (paint: milestone-color, thickness: 1pt, dash: "dashed")),
+      {
+        import timeliney: *
+
+        headerline(
+          group(([*2027*], 11)),
+          group(([*2028*], 2)),
+        )
+        headerline(
+          group(..range(n-months).map(i => text(7pt, months.at(calc.rem(axis-start.month - 1 + i, 12))))),
+        )
+
+        for (key, label, color) in lanes {
+          taskgroup(
+            title: text(color.darken(if key == "proto" { 40% } else { 15% }), weight: "bold", label),
+            style: (stroke: 2.5pt + color.lighten(55%)),
+            {
+              for p in phases.filter(p => p.lane == key) {
+                task(
+                  p.title,
+                  (from: pos(p.start), to: pos(p.end, end: true)),
+                  style: (stroke: (paint: color, thickness: 7pt, cap: "butt")),
+                )
+              }
+            },
+          )
+        }
+
+        for e in events {
+          milestone(
+            at: pos(e.date),
+            move(dx: e.at("dx", default: 0cm), box(fill: white, inset: 2pt, align(center)[
+              #text(7.5pt, fill: milestone-color, weight: "bold")[#e.title] \
+              #text(7pt, e.sub) \
+              #text(6.5pt, fill: rgb("#6b7280"), fmt(e.date))
+            ])),
+          )
+        }
+      },
+    )
+  },
+  kind: image,
+  gap: 2em,
+  caption: [Zeitplan des Prototype 1 von Februar 2027 bis Februar 2028],
+) <zeitplan-gantt>
+
+#v(2em)
+
+// ---------- Tabelle: Termine und Dauer ----------
+#figure(
+  {
+    set text(size: 9.5pt)
+    set par(justify: false, first-line-indent: 0pt)
+
+    table(
+      columns: (1.5fr, 1.8fr, auto, auto, auto),
+      align: left + horizon,
+      inset: 5pt,
+      stroke: 0.8pt + black,
+
+      table.header[*Kategorie*][*Phase*][*Start*][*Ende*][*Dauer*],
+
+      ..for (key, label, color) in lanes {
+        let rows = phases.filter(p => p.lane == key)
+        (table.cell(rowspan: rows.len(), strong(label)),)
+        for p in rows {
+          (
+            p.at("tab", default: p.title),
+            fmt(p.start),
+            fmt(p.end),
+            if "dauer" in p { p.dauer } else { weeks(p) },
+          )
+        }
+      },
+    )
+  },
+  caption: [Start- und Enddatum sowie Dauer der Phasen pro Award-(Sub-)Kategorie],
+  gap: 2em,
+) <zeitplan-tabelle>
+== Ausschreibung und Bewerbung <kap-ausschreibung>
+== Prüfung der Mindestteilnahmebedingungen <kap-teilnahmebedingungen>
+== Juryzusammensetzung und Awardvergabe <kap-jury>
 
 // #let timeline-diagram(stages, fill-color: white) = {
 //   let n = stages.len()
@@ -386,10 +634,10 @@ Damit werden insgesamt *sechs Auszeichnungen* vergeben: fünf Awards für Scient
 //   ]
 // }
 
-= Kategorie "Scientific Excellence"
-== Bewertungskriterien und -indikatoren
-== Evaluation durch die Fachgesellschaften 
-== Evaluation durch die finale Jury(ies)
+= Kategorie "Scientific Excellence" <kap-scientific-excellence>
+== Bewertungskriterien und -indikatoren <kap-bewertungskriterien-scientific-excellence>
+== Evaluation durch die Fachgesellschaften <kap-evaluation-fg-scientific-excellence>
+== Evaluation durch die finale Jury(ies) <kap-evaluation-jury-scientific-excellence>
 
 
 // #let science-stages = (
@@ -407,9 +655,9 @@ Damit werden insgesamt *sechs Auszeichnungen* vergeben: fünf Awards für Scient
 
 // #v(1cm)
 
-= Kategorie "Newcomer"
-== Bewertungskriterien und -indikatoren
-== Evaluation durch die finale Jury
+= Kategorie "Newcomer" <kap-newcomer>
+== Bewertungskriterien und -indikatoren <kap-bewertungskriterien-newcomer>
+== Evaluation durch die finale Jury <kap-evaluation-jury-newcomer>
 
 
 // #let newcomer-stages = (
