@@ -158,6 +158,8 @@
     columns: (auto, 1fr),
     column-gutter: 4em,
     row-gutter: 3pt,
+    [*ALLEA*], [All European Academies],
+    [*COI*], [Conflict of Interest],
     [*DACH*], [Deutschland, Österreich, Schweiz],
     [*DFG*], [Deutsche Forschungsgemeinschaft],
     [*FAIR*], [Findable, Accessible, Interoperable, Reusable],
@@ -1172,9 +1174,90 @@ Die Award-Kategorie *Newcomer* richtet sich an PhD- und Masterstudierende an ein
 //   timeline-diagram(newcomer-stages, fill-color: rgb("#FFB5E5")),
 //   caption: [Process timeline for the Newcomer category],
 // )
+// 
+
+#pagebreak()
 
 = Governance und Qualitätssicherung <kap-governance>
 
+Für die Glaubwürdigkeit und Akzeptanz des Awards ist ein transparentes und nachvollziehbares Auswahlverfahren entscheidend. Für alle Jurymitglieder gelten klare *Conflict of Interest (COI) Regeln*. COI treten auf, wenn sekundäre Interessen (persönlich, beruflich, finanziell etc.) die unvoreingenommene Bewertung einer Einreichung beeinträchtigen können. 
+
+Für unsere COI Methodik und Regeln orientieren wir uns an den Leitlinien der DFG und All European Academies (ALLEA) zur Sicherstellung guter wissenschaftlicher Praxis @dfg2025 @dfg-befangenheit @allea2023. 
+
+#figure(
+  {
+    set text(size: 10pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
+
+    table(
+      columns: (2fr, 3fr),
+      align: left + horizon,
+      inset: 7pt,
+      stroke: 0.8pt + black,
+
+      table.header([*Kategorie*], [*Beispiele*]),
+
+      [*Persönliche Beziehung*],
+      [Verwandtschaft ersten Grades, Ehe, Lebenspartnerschaft, eheähnliche Gemeinschaft],
+
+
+      [*Betreuungsverhältnis*],
+      [(Ehemalige) Betreuung: Doktorvater/-mutter, Postdoc-Betreuung, Habilitationsbetreuung],
+
+      [*Wissenschaftliche Beziehung*],
+      [Ko-Autorenschaft (Paper, Software-Paper, Preprints), gemeinsame Forschungsprojekte/Anträge,
+      gemeinsame (Forschungs)Software-Entwicklung, gemeinsame Software-Artefakt-Evaluation],
+
+      [*Institutionelle Beziehung*],
+      [Aktuelle oder bevorstehende gemeinsame Einrichtung (z.B. innerhalb derselben Fakultät einer Universität oder zum selben außeruniversitären Forschungsinstitut)],
+
+      [*Konkurrenzbeziehung*],
+      [Eigene Einreichung in derselben Award-(Sub)Kategorie]
+    )
+  },
+  kind: table,
+  gap: 1em,
+  caption: [
+    COI Kategorien und Beispiele.
+  ],
+) <tabelle-coi-kategorien>
+
+
+@tabelle-coi-kategorien gibt einen Überblick über die relevanten COI Kategorien, die wir für unseren Award zugrunde legen, sowie einige illustrative Beispiele pro Kategorie. 
+
+Ein *automatischer COI* liegt vor, wenn ein Jurymitglied in Bezug auf eine eingereichte Forschungssoftware bzw. deren Team oder Person:
+
+1. *Autor*in, Entwickler*in oder anderweitig direkt beteiligt* an der Software ist (inkl. Artifact-Evaluator*in bei Kategorie 1.4)
+
+2. in den *letzten 5 Jahren* mit einer Person des Bewerberteams *ko-publiziert* hat (z.B. Paper, Software-Paper, Preprint, Buchkapitel)
+
+3. in den *letzten 5 Jahren gemeinsam Code entwickelt* hat (z.B. gemeinsames Repository, Co-Commits, PR-Reviews/Merges, gemeinsame Organisation) – unabhängig davon, ob publiziert wurde
+
+4.  *Betreuer*in* (Doktorvater/-mutter, Postdoc-Betreuung, Habilitation) einer Person des Teams war oder ist – oder umgekehrt – *lebenslang*
+
+5. *aktuell oder bevorstehend derselben Fakultät* einer Universität oder *außeruniversitären Forschungseinrichtung* angehört
+
+6. *in enger persönlicher Beziehung* steht (Verwandtschaft ersten Grades, Ehe, Lebenspartnerschaft, eheähnliche Gemeinschaft)
+
+7. in *direkter Konkurrenz* steht: eigene Einreichung in derselben Award-(Sub)-Kategorie
+
+
+Für die Umsetzung der COI-Regeln wird ein mehrstufiges COI-Verfahren umgesetzt:
+
+1. COI-Selbstdeklaration bei der Jury-Rekrutierung: Jedes potenzielle Jurymitglied füllt vor der Berufung ein Formular aus mit Informationen zu: ORCID, aktuelle und frühere Institutionen, betreute und betreunde Personen (PhD, Postdoc, Habil), GitHub Handle. 
+
+2. Automatisierte COI-Vorerkennung pro Einreichung: Das Award-Organisationsteam erstellt eine COI-Matrix: Bewerber*innen geben im Einreichungstool die ORCIDs und Github/Gitlab/Codeberg-Handles aller Teammitglieder an. Ein Tool macht automatisiert gegen ORCID/OpenAlex/Google Scholar (Ko-Autorenschaft), Institutionszugehörigkeit und Code-Kollaborationen der Jurymitglieder und erzeugt Flags.
+
+3. Individuelle Deklaration vor Zuweisung: Jedes Jurymitglied erhält die Liste der Einreichungen ihrer Kategorie (Titel, Team, Institutionen – ohne Bewertungsunterlagen) und deklariert pro Einreichung: „COI" / „Graue Zone (bitte prüfen)" / „kein COI".
+
+4. COI-sichere Zuweisung: Das Organisationsteam weist Einreichungen nur solchen Jurymitgliedern zu, die keinen COI deklariert haben und bei denen die Automatik keinen COI flaggt
+
+5. Meldepflicht Dritter: Jede Person (andere Jurymitglieder, Fachgesellschaften, Organisationsteam, Bewerber*innen) kann einen vermuteten COI vertraulich an den Juryvorsitz oder das Award-Organisationsteam melden. 
+
+Die Templates für die Deklarationen werden vom Organisationsteam entwickelt. 
+
+
+#pagebreak()
 // Bibliography with Chicago Author-Date style
 #bibliography("references.bib", title: "6. Literaturverzeichnis", style: "chicago-author-date")
 
