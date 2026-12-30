@@ -190,7 +190,7 @@
 // CONTENT
 // ============================================================
 
-= Zielsetzung, RSE Award Kategorien und Preisgelder <kap-einleitung>
+= Zielsetzung, RSE Award-Kategorien und Preisgelder <kap-einleitung>
 
 
 Moderne Forschung basiert zunehmend auf softwaregestützten Methoden, doch deren Reproduzierbarkeit und Nachhaltigkeit sind oft unzureichend. Um die Bedeutung qualitativ hochwertiger Forschungssoftware zu betonen, initiieren die Gesellschaft für Informatik e.V. (GI) und die de-RSE e.V. – Gesellschaft für Forschungssoftware, gefördert von der Klaus Tschira Stiftung, einen DACH-weiten #link("https://rse.gi.de/rse-award")[*Research Software Engineering Award*] in mehreren Kategorien.
@@ -420,7 +420,7 @@ Damit werden insgesamt *sechs Auszeichnungen* vergeben: fünf Awards für Scient
 
 #v(1em)
 
-@auswahlverfahren-timeline zeigt den generellen Ablauf des Auswahlverfahrens für beide Kategorien. Sie starten jeweils mit einem Open Call. In der Kategorie *Scientific Excellence* bewerten die teilnehmenden wissenschaftlichen Fachgesellschaften die #emph[wissenschaftliche Relevanz (Scientific Impact)] der Einreichungen ihres jeweiligen Fachbereiches. #emph[Scientific Impact] ist eines unter mehreren Bewertungskriterien (siehe @kap-bewertungskriterien-scientific-excellence) und wird in @kap-evaluation-fg-scientific-excellence definiert und genauer ausgeführt. Für beide Award-Kategorien wird die finale Evaluation der Einreichungen durch eine Jury vorgenommen. Für die Kategorie *Scientific Excellence* werden dabei die Evaluationsergebnisse der Fachgesellschaften berücksichtigt und die Bewertungskriterien und -indikatoren aus @kap-bewertungskriterien-scientific-excellence zugrunde gelegt, während für die Kategorie *Newcomer* die Bewertungskriterien und -indikatoren aus @kap-bewertungskriterien-newcomer benutzt werden. 
+@auswahlverfahren-timeline zeigt den generellen Ablauf des Auswahlverfahrens für beide Kategorien. Sie starten jeweils mit einem Open Call. In der Kategorie *Scientific Excellence* bewerten die teilnehmenden wissenschaftlichen Fachgesellschaften die #emph[wissenschaftliche Relevanz (Scientific Impact)] der Einreichungen ihres jeweiligen Fachbereiches. #emph[Scientific Impact] ist eines unter mehreren Bewertungskriterien (siehe @kap-jury-bewertungskriterien-scientific-excellence) und wird in @kap-evaluation-fg-scientific-excellence definiert und genauer ausgeführt. Für beide Award-Kategorien wird die finale Evaluation der Einreichungen durch eine Jury vorgenommen. Für die Kategorie *Scientific Excellence* werden dabei die Evaluationsergebnisse der Fachgesellschaften berücksichtigt und die Bewertungskriterien und -indikatoren aus @kap-jury-bewertungskriterien-scientific-excellence zugrunde gelegt, während für die Kategorie *Newcomer* die Bewertungskriterien und -indikatoren aus @kap-jury-bewertungskriterien-newcomer benutzt werden. 
 
 Der Zeitplan des 1. Prototypen des RSE Awards mit den konkreten Phasen und Daten ist in @zeitplan-gantt und @zeitplan-tabelle abgebildet.
 
@@ -986,8 +986,8 @@ Die Juryzusammensetzung steht zum jetzigen Zeitpunkt noch nicht fest. Für die K
 Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledge für die jeweiligen Wissenschaftsbereiche als auch technische Software-Engineering Expertise und Erfahrung in der Entwicklung von Forschungssoftware. Hierzu werden sowohl die teilnehmenden Fachgesellschaften nach interessierten Mitgliedern befragt, als auch in der deutschsprachigen RSE-Community nach Interessierten gesucht, wie zum Beispiel in den Matrix-Gruppen, den Organisationsteams vergangener und zukünftiger deRSE Konferenzen oder der GI RSE-Fachgruppe. Wie in @zeitplan-gantt dargestellt, erstreckt sich diese Phase auf die Quartale 1 und 2 im Jahr 2027.
 
 
-= Kategorie "Scientific Excellence" <kap-scientific-excellence>
-== Bewertungskriterien und -indikatoren <kap-bewertungskriterien-scientific-excellence>
+= Award-Kategorie: Scientific Excellence <kap-scientific-excellence>
+== Evaluation durch die finale(n) Jury(ies): Bewertungskriterien und -indikatoren <kap-jury-bewertungskriterien-scientific-excellence>
 
 
 #figure(
@@ -1042,7 +1042,7 @@ Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledg
 
 @tabelle-bewertungskriterien-scientific-excellence gibt einen Überblick über die Bewertungskriterien und -indikatoren für die Kategorie *Scientific Excellence*. Diese Kriterien werden von der Jury zur finalen Evaluation der Einreichungen zugrunde gelegt. Das Kriterium #emph[Research Impact] wird von den teilnehmenden wissenschaftlichen Fachgesellschaften bewertet. Die Jury bewertet jedes Kriterium auf einer Odrinalskala von 1 (minimal) bis 5 (hervorragend). In jeder der fünf Sub-Kategorien der *Scientific Excellence* erhält das Projekt mit der höchsten Gesamtpunktzahl den *Scientific Excellence Award*. 
 
-== Evaluation durch die Fachgesellschaften <kap-evaluation-fg-scientific-excellence>
+== Evaluation durch die Fachgesellschaften: wissenschaftliche Relevanz <kap-evaluation-fg-scientific-excellence>
 
 Der Grundgedanke hinter der Einbindung wissenschaftlicher Fachgesellschaften besteht darin, eine qualitativ hochwertige Evaluation der #emph[wissenschaftlichen Relevanz] eingereichter Forschungssoftware durch Fachexpert*innen zu erhalten. Damit wird qualitativer Evaluation gegenüber quantitativen Indikatoren der Vorzug gegeben. 
 
@@ -1083,9 +1083,6 @@ Diese Indikatoren sollten als allgemeine Hinweise verstanden werden, um das Gesa
 
 
 
-== Evaluation durch die finale Jury(ies) <kap-evaluation-jury-scientific-excellence>
-
-
 // #let science-stages = (
 //   (label: "Conference/Public Call", dates: ([deRSE27 Poster\(2027-03)], [])),
 //   (label: "Filtering", dates: ([Scientific societies \ (Research impact)],)),
@@ -1101,9 +1098,8 @@ Diese Indikatoren sollten als allgemeine Hinweise verstanden werden, um das Gesa
 
 // #v(1cm)
 
-= Kategorie "Newcomer" <kap-newcomer>
-== Bewertungskriterien und -indikatoren <kap-bewertungskriterien-newcomer>
-== Evaluation durch die finale Jury <kap-evaluation-jury-newcomer>
+= Award-Kategorie: Newcomer <kap-newcomer>
+== Evaluation durch die finale Jury: Bewertungskriterien und -indikatoren <kap-jury-bewertungskriterien-newcomer>
 
 
 // #let newcomer-stages = (
