@@ -980,60 +980,67 @@ Nach Ablauf der Bewerbungsfrist erfolgt zunächst eine formale Prüfung der Teil
 
 == Juryzusammensetzung <kap-jury>
 
-Die Juryzusammensetzung steht zum jetzigen Zeitpunkt noch nicht fest. Für die Kategorie *Scientific Excellence* ist es sowohl möglich jeweils eine Jury pro Sub-Kategorie als auch eine Jury für alle Sub-Kategorien zu besetzen. Für die Kategorie *Newcomer* kann die Jury sich entweder aus bereits bestehenden Jurymitgliedern der *Scientific Excellence* Jury(ies) zusammensetzen, oder auch eine separate Jury genutzt werden. In jeden Fall müssen die Jurymitglieder unabhängig sein und in keinem Conflict of Interest mit den eingereichten Forschungssoftwareprojekten und Bewerber*Innen stehen (siehe hierzu @kap-governance).
+Die Juryzusammensetzung steht zum jetzigen Zeitpunkt noch nicht fest. Für die Kategorie *Scientific Excellence* ist es sowohl möglich jeweils eine Jury pro Sub-Kategorie als auch eine Jury für alle Sub-Kategorien zu besetzen. Für die Kategorie *Newcomer* kann die Jury sich entweder aus bereits bestehenden Jurymitgliedern der *Scientific Excellence* Jury(ies) zusammensetzen, oder auch eine separate Jury genutzt werden. In jeden Fall müssen die Jurymitglieder unabhängig sein und dürfen in keinem Conflict of Interest mit den eingereichten Forschungssoftwareprojekten und Bewerber*Innen stehen (siehe hierzu @kap-governance).
 
-Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledge für die jeweiligen Wissenschaftsbereiche als auch technische Expertise und Erfahrung in der Entwicklung von Forschungssoftware. Hierzu werden sowohl die teilnehmenden Fachgesellschaften nach interessierten Mitgliedern befragt, als auch in der deutschsprachigen RSE-Community nach Interessierten gesucht, wie zum Beispiel in den Matrix-Gruppen, den Organisationsteams vergangener und zukünftiger deRSE Konferenzen oder der GI RSE-Fachgruppe. Wie in @zeitplan-gantt dargestellt, erstreckt sich diese Phase auf die Quartale 1 und 2 im Jahr 2027.
+Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledge für die jeweiligen Wissenschaftsbereiche als auch technische Software-Engineering Expertise und Erfahrung in der Entwicklung von Forschungssoftware. Hierzu werden sowohl die teilnehmenden Fachgesellschaften nach interessierten Mitgliedern befragt, als auch in der deutschsprachigen RSE-Community nach Interessierten gesucht, wie zum Beispiel in den Matrix-Gruppen, den Organisationsteams vergangener und zukünftiger deRSE Konferenzen oder der GI RSE-Fachgruppe. Wie in @zeitplan-gantt dargestellt, erstreckt sich diese Phase auf die Quartale 1 und 2 im Jahr 2027.
 
-// #let timeline-diagram(stages, fill-color: white) = {
-//   let n = stages.len()
-//   let circle-radius = 0.5cm
-//   let stack-gap = 0.15cm
-//   let axis-y = 3cm
-//   box(width: 100%, height: 6cm)[
-//     #place(top + left, dx: 0pt, dy: axis-y)[
-//       #line(length: 100%, stroke: 1pt + black)
-//     ]
-//     #for (i, s) in stages.enumerate() [
-//       #let x = 100% * i / (n - 1)
-//       #let dates = s.dates
-//       #if dates.len() == 1 [
-//         #place(top + left, dx: x - circle-radius, dy: axis-y - circle-radius)[
-//           #circle(radius: circle-radius, fill: fill-color, stroke: 1pt + black)
-//         ]
-//         #place(top + left, dx: x - 2cm, dy: axis-y - circle-radius - 1.4cm)[
-//           #box(width: 4cm)[#align(center)[#text(size: 9pt, weight: "bold")[#s.label]]]
-//         ]
-//         #place(top + left, dx: x - 2cm, dy: axis-y + circle-radius + 0.3cm)[
-//           #box(width: 4cm)[#align(center)[#text(size: 8pt, style: "italic")[#dates.at(0)]]]
-//         ]
-//       ] else [
-//         #let top-dy = axis-y - 2 * circle-radius - stack-gap / 2
-//         #let bottom-dy = axis-y + stack-gap / 2
-//         #place(top + left, dx: x - circle-radius, dy: top-dy)[
-//           #circle(radius: circle-radius, fill: fill-color, stroke: 1pt + black)
-//         ]
-//         #place(top + left, dx: x - circle-radius, dy: bottom-dy)[
-//           #circle(radius: circle-radius, fill: fill-color, stroke: 1pt + black)
-//         ]
-//         #place(top + left, dx: x - 2cm, dy: top-dy - 1.4cm)[
-//           #box(width: 4cm)[#align(center)[#text(size: 9pt, weight: "bold")[#s.label]]]
-//         ]
-//         #place(top + left, dx: x - 2cm, dy: bottom-dy + 2 * circle-radius + 0.4cm)[
-//           #box(width: 4cm)[#align(center)[
-//             #stack(dir: ttb, spacing: 0.3cm)[
-//               #text(size: 8pt, style: "italic")[#dates.at(0)]
-//             ][
-//               #text(size: 8pt, style: "italic")[#dates.at(1)]
-//             ]
-//           ]]
-//         ]
-//       ]
-//     ]
-//   ]
-// }
 
 = Kategorie "Scientific Excellence" <kap-scientific-excellence>
 == Bewertungskriterien und -indikatoren <kap-bewertungskriterien-scientific-excellence>
+
+
+#figure(
+  {
+    set text(size: 10pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
+
+    table(
+      columns: (1.4fr, 1.7fr, 2.4fr),
+      align: left + horizon,
+      inset: 7pt,
+      stroke: 0.8pt + black,
+
+      table.header([*Kriterium*], [*Definition*], [*Indikatoren*]),
+
+      [*Software\ Engineering Level*],
+      [Dieses Kriterium bewertet die Einhaltung der Best Practices im Bereich des Software Engineerings],
+      [Bewährte SE-Verfahren (z. B. Modularität, Lesbarkeit); Software verfügt über Tests (Unit-, Integrations-, Systemtests); Software-Testabdeckung (Code, Branch, Schwellenwert, Vollständigkeit); Anforderungen an die manuelle Codeüberprüfung (Pull-Requests)],
+
+      [*Research\ Impact*],
+      [Dieses Kriterium bewertet die wissenschaftliche Relevanz],
+      [Bewertung durch die wissenschaftlichen Fachgesellschaften],
+
+      [*Community\ Engagement*],
+      [Dieses Kriterium bewertet den Grad der Community-Einbindung in der Entwicklung der Forschungssoftware],
+      [Statistiken zu Repo-Beiträgen (Richtlinien, Mitwirkende, Pull-Anfragen, Commit-Häufigkeit, Issues); Statistiken zur Repo-Beliebtheit (Stars, Forks, Downloads); Aktive Kommunikationskanäle und Dokumentationsseiten],
+
+      [*FAIRness*],
+      [Dieses Kriterium bewertet die Einhaltung der FAIR4RS-Prinzipien],
+      [CodeMeta- oder CFF Vollständigkeit; beschreibende Metadaten; Lizenz; permanenter Identifikator; archiviert in Software Heritage bzw. RSD; verwendet Zitierangaben; Versionsverwaltungsstandards; containerisiert],
+
+      [*Maintainability\ & Sustainability*],
+      [Dieses Kriterium bewertet die langfristige Stabilität und Wartbarkeit der Forschungssoftware],
+      [Repo ist aktiv; verfügt über Veröffentlichungen; aktuelle Metadaten; verfügt über eine Lösung zur Abhängigkeitsverwaltung; nutzt ein Issue-Tracking-System; aktuelle Phase im Software Development Life Cycle],
+
+      [*Quellen*],
+      table.cell(colspan: 2)[
+        RSE Award Projektantrag;
+        #cite(<everse_indicators>, form: "prose");;
+        #cite(<helmholtz_award_criteria>, form: "prose");;
+        #cite(<barker2022fair4rs>, form: "prose")
+      ],
+    )
+  },
+  kind: table,
+  gap: 1em,
+  caption: [
+    Bewertungskriterien und -indikatoren für die Kategorie *Scientific Excellence*.
+  ],
+) <tabelle-bewertungskriterien-scientific-excellence>
+
+
+@tabelle-bewertungskriterien-scientific-excellence gibt einen Überblick über die Bewertungskriterien und -indikatoren für die Kategorie *Scientific Excellence*. Diese Kriterien werden von der Jury zur finalen Evaluation der Einreichungen zugrunde gelegt. Das Kriterium #emph[Research Impact] wird von den teilnehmenden wissenschaftlichen Fachgesellschaften bewertet. Die Jury bewertet jedes Kriterium auf einer Odrinalskala von 1 (minimal) bis 5 (hervorragend). In jeder der fünf Sub-Kategorien der *Scientific Excellence* erhält das Projekt mit der höchsten Gesamtpunktzahl den *Scientific Excellence Award*. 
+
 == Evaluation durch die Fachgesellschaften <kap-evaluation-fg-scientific-excellence>
 == Evaluation durch die finale Jury(ies) <kap-evaluation-jury-scientific-excellence>
 
