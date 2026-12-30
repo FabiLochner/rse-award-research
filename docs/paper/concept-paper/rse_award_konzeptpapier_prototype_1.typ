@@ -159,6 +159,7 @@
     column-gutter: 4em,
     row-gutter: 3pt,
     [*DACH*], [Deutschland, Österreich, Schweiz],
+    [*DFG*], [Deutsche Forschungsgemeinschaft],
     [*FAIR*], [Findable, Accessible, Interoperable, Reusable],
     [*GI*], [Gesellschaft für Informatik],
     [*RSD*], [Research Software Directory],
@@ -1042,6 +1043,46 @@ Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledg
 @tabelle-bewertungskriterien-scientific-excellence gibt einen Überblick über die Bewertungskriterien und -indikatoren für die Kategorie *Scientific Excellence*. Diese Kriterien werden von der Jury zur finalen Evaluation der Einreichungen zugrunde gelegt. Das Kriterium #emph[Research Impact] wird von den teilnehmenden wissenschaftlichen Fachgesellschaften bewertet. Die Jury bewertet jedes Kriterium auf einer Odrinalskala von 1 (minimal) bis 5 (hervorragend). In jeder der fünf Sub-Kategorien der *Scientific Excellence* erhält das Projekt mit der höchsten Gesamtpunktzahl den *Scientific Excellence Award*. 
 
 == Evaluation durch die Fachgesellschaften <kap-evaluation-fg-scientific-excellence>
+
+Der Grundgedanke hinter der Einbindung wissenschaftlicher Fachgesellschaften besteht darin, eine qualitativ hochwertige Evaluation der #emph[wissenschaftlichen Relevanz] eingereichter Forschungssoftware durch Fachexpert*innen zu erhalten. Damit wird qualitativer Evaluation gegenüber quantitativen Indikatoren der Vorzug gegeben. 
+
+Ein Überblick über alle 25 wissenschaftlichen Fachgesellschaften und Dachverbände, die wir im Rahmen des RSE-Awards kontaktiert haben, findet sich in unserem #link("https://github.com/FabiLochner/rse-award-research/blob/main/scientific-societies/results/scientific_societies_dachverb%C3%A4nde_fachgesellschaften_outreach.md")[Github Repository]. Für die Recherche und Einteilung der Fachgesellschaften und Dachverbände haben wir uns an der #link("https://www.dfg.de/de/foerderung/antrag-foerderprozess/interdisziplinaritaet/faecherstruktur")[Fächerstruktur] der Deutschen Forschungsgemeinschaft (DFG) orientiert. 
+
+Für die Definition und Messung von #emph[wissenschaftlicher Relevanz] haben wir uns an der Definition des 
+Helmholtz Software Awards orientiert: 
+
+#emph["Dieses Kriterium bewertet die wissenschaftliche Wirkung der Software. Forschungssoftware gilt als wirkungsvoll, wenn sie nachweislich einen wesentlichen Mehrwert für die wissenschaftliche Forschung liefert. Eine Software hat wissenschaftliche Wirkung, wenn sie z. B. die analytischen Fähigkeiten der Forschung verbessert, Effizienzsteigerungen bei Forschungsprojekten erreicht oder
+die Bearbeitung neuer Forschungsfragen ermöglicht. Dies zeigt sich durch Zitate
+in hochrangigen Publikationen oder durch Auszeichnungen."] #cite(<helmholtz_award_criteria>, supplement: [S. 2]) (eigene Übersetzung)
+
+Dabei werden von Helmholtz die folgenden Indikatoren zur Messung genutzt: #emph[Beschreibungen zur Erklärung der wissenschaftlichen Relevanz], #emph[Anzahl und Qualität der Zitationen], #emph[Awards]. (eigene Übersetzung)
+
+Für die qualitative Beurteilung der #emph[wissenschaftlichen Relevanz] einer Forschungssoftware stellen wir den Fachgesellschaften und Dachverbände die folgenden Fragen zur Verfügung: 
+
+1. *Löst die Forschungssoftware ein wichtiges wissenschaftliches Problem des Fachgebiets, das bisher noch nicht gelöst wurde, oder löst sie das Problem auf eine neue, innovative Weise?* 
+
+2. *Hilft die Forschungssoftware den bestehenden Wissensstand innerhalb eines Forschungs-/Fachgebiets zu erweitern?*
+
+3. *Ermöglicht die Forschungssoftware die Auseinandersetzung und das Erforschen neuer Forschungsfragen?*
+
+4. *Wie hoch ist das Wiederverwendungs-Potenzial und die Interoperabilität der Forschungssoftware für andere Forscher, um in Zukunft wertvolle Beiträge zum Forschungs-/Fachgebiet zu leisten?*
+
+Jede Frage wird auf einer Ordinalskala von 1 (minimal) bis 5 (hervorragend) bewertet. Die wissenschaftliche Fachgesellschaft liefert eine kurz Begründung für die Bewertung jeder Frage und eine Gesamtbwertung für jede bewertete Forschungssoftware in Form eines Freitextes. 
+
+In Ergänzung zur qualitativ-geprägten Einschätzung der Fachgesellschaften werden durch das Award-Organisationsteam die folgenden quantitativen Indikatoren erhoben:
+
+- Anzahl der Zitierungen der wissenschaftlichen Publikation der Software (z.B. im peer-reviewed Journal, Conference Proceedings)
+
+- Anzahl der Zitierungen der Software selbst 
+
+- Anzahl der Downloads der Software bei Zenodo oder einem anderen Repository mit Vergabe von Persistent Identifier (PID)
+
+In jedem Fall muss das Datum der erfassten Indikatoren für jede eingereichte Forschungssoftware identisch sein, z.B. der Beginn oder Abschluss des Bewerbungszeitraums für den 1. Prototypen des RSE Awards. So werden zu einem Stichtag die erforderlichen Statistiken erfasst.
+
+Diese Indikatoren sollten als allgemeine Hinweise verstanden werden, um das Gesamtbild der Fachgesellschaften für die finale Juryevaluation zu ergänzen. Die qualitativen wie quantitativen Indikatoren werden offen publiziert. 
+
+
+
 == Evaluation durch die finale Jury(ies) <kap-evaluation-jury-scientific-excellence>
 
 
