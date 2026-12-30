@@ -259,7 +259,7 @@ Damit werden insgesamt *sechs Auszeichnungen* vergeben: fünf Awards für Scient
       [
         1. PhD- und Masterstudierende einer DACH-Universität/Forschungsinstitution
         #v(0.25em)
-        2. Einreichung eines Motivationsschreibens
+        2. Einreichung eines Motivationsschreibens und Lebenslaufs
       ],
     ),
     caption: [RSE Award Kategorien, Format und Teilnahmevoraussetzungen],
@@ -985,8 +985,13 @@ Die Juryzusammensetzung steht zum jetzigen Zeitpunkt noch nicht fest. Für die K
 
 Idealerweise besitzen die Jurymitglieder*innen sowohl relevantes Domain-Knowledge für die jeweiligen Wissenschaftsbereiche als auch technische Software-Engineering Expertise und Erfahrung in der Entwicklung von Forschungssoftware. Hierzu werden sowohl die teilnehmenden Fachgesellschaften nach interessierten Mitgliedern befragt, als auch in der deutschsprachigen RSE-Community nach Interessierten gesucht, wie zum Beispiel in den Matrix-Gruppen, den Organisationsteams vergangener und zukünftiger deRSE Konferenzen oder der GI RSE-Fachgruppe. Wie in @zeitplan-gantt dargestellt, erstreckt sich diese Phase auf die Quartale 1 und 2 im Jahr 2027.
 
+#pagebreak()
+
 
 = Award-Kategorie: Scientific Excellence <kap-scientific-excellence>
+
+Die Award-Kategorie *Scientific Excellence* richtet sich an etablierte Forschungssoftware mit hoher wissenschaftlicher Wirkung.  
+
 == Evaluation durch die finale(n) Jury(ies): Bewertungskriterien und -indikatoren <kap-jury-bewertungskriterien-scientific-excellence>
 
 
@@ -1098,8 +1103,61 @@ Diese Indikatoren sollten als allgemeine Hinweise verstanden werden, um das Gesa
 
 // #v(1cm)
 
+#pagebreak()
+
 = Award-Kategorie: Newcomer <kap-newcomer>
+
+Die Award-Kategorie *Newcomer* richtet sich an PhD- und Masterstudierende an einer DACH-Universität bzw. Forschungseinrichtung. Sie soll junge Forschende ermutigen, Softwarekompetenz als eine zentrale wissenschaftliche Kompetenz zu verstehen. 
+
+
+
 == Evaluation durch die finale Jury: Bewertungskriterien und -indikatoren <kap-jury-bewertungskriterien-newcomer>
+
+#figure(
+  {
+    set text(size: 10pt)
+    set par(justify: false, first-line-indent: 0pt, leading: 0.55em)
+
+    table(
+      columns: (1.4fr, 1.7fr, 2.4fr),
+      align: left + horizon,
+      inset: 7pt,
+      stroke: 0.8pt + black,
+
+      table.header([*Kriterium*], [*Definition*], [*Indikatoren*]),
+
+      [*Software\ Engineering Level*],
+      [Dieses Kriterium bewertet die Einhaltung der Best Practices im Bereich des Software Engineerings],
+      [Bewährte SE-Verfahren (z. B. Modularität, Lesbarkeit); Software verfügt über Tests (Unit-, Integrations-, Systemtests); Software-Testabdeckung (Code, Branch, Schwellenwert, Vollständigkeit); Anforderungen an die manuelle Codeüberprüfung (Pull-Requests)],
+
+
+      [*Community\ Engagement*],
+      [Dieses Kriterium bewertet den Grad der Community-Einbindung in der Entwicklung der Forschungssoftware],
+      [Statistiken zu Repo-Beiträgen (Richtlinien, Mitwirkende, Pull-Anfragen, Commit-Häufigkeit, Issues); Statistiken zur Repo-Beliebtheit (Stars, Forks, Downloads); Aktive Kommunikationskanäle und Dokumentationsseiten],
+
+      [*FAIRness*],
+      [Dieses Kriterium bewertet die Einhaltung der FAIR4RS-Prinzipien],
+      [CodeMeta- oder CFF Vollständigkeit; beschreibende Metadaten; Lizenz; permanenter Identifikator; archiviert in Software Heritage bzw. RSD; verwendet Zitierangaben; Versionsverwaltungsstandards; containerisiert],
+
+
+      [*Quellen*],
+      table.cell(colspan: 2)[
+        RSE Award Projektantrag;
+        #cite(<everse_indicators>, form: "prose");;
+        #cite(<helmholtz_award_criteria>, form: "prose");;
+        #cite(<barker2022fair4rs>, form: "prose")
+      ],
+    )
+  },
+  kind: table,
+  gap: 1em,
+  caption: [
+    Bewertungskriterien und -indikatoren für die Kategorie *Newcomer*.
+  ],
+) <tabelle-bewertungskriterien-newcomer>
+
+
+@tabelle-bewertungskriterien-newcomer gibt einen Überblick über die Bewertungskriterien und -indikatoren für die Kategorie *Newcomer*. Diese Kriterien werden von der Jury zur finalen Evaluation der Einreichungen zugrunde gelegt. Wie in der Kategorie *Scientific Excellence* auch, bewertet die Jury jedes Kriterium auf einer Ordinalskala von 1 (minimal) bis 5 (hervorragend). Das Projekt mit der höchsten Gesamtpunktzahl erhält den *Newcomer Award*. 
 
 
 // #let newcomer-stages = (
